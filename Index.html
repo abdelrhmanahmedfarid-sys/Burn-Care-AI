@@ -1,0 +1,486 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06070E;--bg2:#0A0C17;--bg3:#0E1120;
+  --bd:#181D35;--bd2:#222847;--bd3:#2D3560;
+  --t1:#ECF0FF;--t2:#5D6899;--t3:#252B4A;
+  --c1:#FFD166;--c2:#FF8040;--c3:#FF2D6B;
+  --cy:#00D4E8;--gr:#00E599;
+  --mono:'Courier New',monospace;
+}
+html,body{width:100%;height:580px;overflow:hidden;background:var(--bg);font-family:var(--mono);color:var(--t1)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s;z-index:1}
+.scr.on{opacity:1;pointer-events:all}
+#sr{overflow-y:auto;justify-content:flex-start;padding:16px 22px 20px;gap:9px}
+#sr.on{display:flex}
+
+/* grid */
+.gbg{position:fixed;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:55px 55px;opacity:.15;z-index:0;pointer-events:none}
+
+/* ── WELCOME ── */
+#sw{gap:18px;text-align:center}
+.logo-l{font-size:9px;letter-spacing:5px;color:var(--t3)}
+.orb{width:100px;height:100px;position:relative;margin:0 auto}
+.or1{position:absolute;inset:0;border-radius:50%;border:1px solid var(--bd2);animation:sp 9s linear infinite}
+.or2{position:absolute;inset:-9px;border-radius:50%;border:1px dashed var(--bd);animation:sp 16s linear infinite reverse}
+.orc{position:absolute;inset:14px;border-radius:50%;background:var(--bg3);border:1px solid var(--bd2);display:grid;place-items:center}
+.orc svg{width:30px;height:30px;stroke:var(--cy);fill:none;stroke-width:1.5;stroke-linecap:round}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wt{font-size:24px;letter-spacing:5px}.wt span{color:var(--cy)}
+.ws{font-size:8px;letter-spacing:3px;color:var(--t2);margin-top:-14px;font-family:'Noto Kufi Arabic',sans-serif}
+.wd{font-size:10px;color:var(--t2);line-height:1.8;max-width:380px;text-align:center}
+.tr{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.tg{font-size:7px;letter-spacing:2px;border:1px solid var(--bd2);color:var(--t2);padding:4px 12px;border-radius:20px}
+.btn-b{background:transparent;border:1px solid var(--cy);color:var(--cy);font-family:var(--mono);font-size:10px;letter-spacing:3px;padding:12px 36px;border-radius:6px;cursor:pointer;transition:all .22s}
+.btn-b:hover{background:var(--cy);color:var(--bg)}
+
+/* ── SCAN ── */
+#ss{gap:16px;text-align:center}
+.swrap{position:relative;width:170px;height:170px;margin:0 auto}
+.swrap svg{width:170px;height:170px;position:absolute;inset:0}
+.sinfo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spc{font-size:20px;letter-spacing:2px;color:var(--cy)}
+.slb{font-size:7px;letter-spacing:3px;color:var(--t2)}
+.steps{display:flex;width:300px}
+.step{flex:1;font-size:7px;letter-spacing:1px;color:var(--t3);text-align:center;padding-top:5px;border-top:1px solid var(--bd);transition:all .35s}
+.step.done{color:var(--cy);border-top-color:var(--cy)}
+.step.cur{color:var(--t2);border-top-color:var(--bd2)}
+.ptk{width:300px;height:2px;background:var(--bd);border-radius:2px;overflow:hidden}
+.pfl{height:100%;background:var(--cy);border-radius:2px;width:0%;transition:width .1s linear}
+.sim-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.bsim{background:transparent;border:1px solid var(--bd2);color:var(--t2);font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:7px 13px;border-radius:5px;cursor:pointer;transition:all .18s}
+.bsim:hover{border-color:var(--cy);color:var(--cy)}
+.conn-hint{font-size:7px;letter-spacing:1px;color:var(--t3)}
+.cdot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+
+/* ── PROC ── */
+#sp{gap:18px;text-align:center}
+.hexw svg{width:100px;height:100px;animation:hb 1.7s ease-in-out infinite}
+@keyframes hb{0%,100%{opacity:.4;transform:scale(.92)}50%{opacity:1;transform:scale(1)}}
+.dots{display:flex;gap:9px;justify-content:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cy);animation:dp 1.4s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes dp{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+.pbdg{font-size:8px;letter-spacing:1px;color:var(--t3);padding:5px 14px;border:1px solid var(--bd);border-radius:5px}
+
+/* ── RESULT ── */
+#sr{gap:9px}
+.rhdr{display:flex;justify-content:space-between;align-items:center;width:100%;flex-shrink:0}
+.rl{font-size:7px;letter-spacing:3px;color:var(--t2)}
+.rt{font-size:7px;color:var(--t3);letter-spacing:1px}
+.tg3{display:grid;grid-template-columns:minmax(0,1fr) 162px minmax(0,1fr);gap:9px;width:100%;flex-shrink:0}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:15px;transition:border-color .5s}
+.clb{font-size:6px;letter-spacing:3px;color:var(--t3);margin-bottom:8px}
+.bdg{display:inline-block;font-size:7px;font-weight:700;letter-spacing:2px;border:1px solid;border-radius:4px;padding:2px 9px;margin-bottom:8px;transition:all .5s}
+.dn{font-size:18px;font-weight:700;letter-spacing:1px;line-height:1.2;word-break:break-word;transition:color .5s}
+.dd{font-size:8px;color:var(--t2);margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);line-height:1.55}
+.ddar{font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;color:var(--t3);direction:rtl;line-height:1.6;margin-top:3px}
+.dc-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.dc-lbl{font-size:6px;letter-spacing:3px;color:var(--t3)}
+canvas{display:block}
+.dc-val{font-size:7px;letter-spacing:1px;text-align:center;transition:color .5s}
+
+/* ai card */
+.aic{height:100%;display:flex;flex-direction:column}
+.aihdr{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.aitag{font-size:7px;font-weight:700;letter-spacing:2px;border:1px solid var(--cy);color:var(--cy);border-radius:4px;padding:2px 7px;flex-shrink:0}
+.ait{font-size:7px;letter-spacing:1px;flex:1;transition:color .5s}
+.aidiv{height:1px;background:var(--bd);margin-bottom:8px}
+.ais{font-size:9px;font-weight:700;margin-bottom:5px;line-height:1.35;color:var(--t1)}
+.aisar{font-family:'Noto Kufi Arabic',sans-serif;font-size:10px;color:var(--t2);direction:rtl;margin-bottom:7px;line-height:1.55}
+.aip{font-size:8px;color:var(--t2);line-height:1.7;white-space:pre-wrap;overflow-y:auto;flex:1}
+.aip::-webkit-scrollbar{width:2px}.aip::-webkit-scrollbar-thumb{background:var(--bd2)}
+.aipar{font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;color:var(--t3);direction:rtl;line-height:1.7;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+
+/* robot */
+.robc{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.roba svg{width:58px;height:58px}
+.arm-sp{animation:arsp 2.2s linear infinite;transform-origin:35px 35px}
+@keyframes arsp{to{transform:rotate(360deg)}}
+.robm{font-size:15px;font-weight:700;letter-spacing:2px;line-height:1.3;transition:color .5s}
+.robmar{font-family:'Noto Kufi Arabic',sans-serif;font-size:12px;color:var(--t2);direction:rtl;line-height:1.5;margin-top:4px}
+.robs{font-size:8px;color:var(--t2);line-height:1.5;letter-spacing:.5px}
+
+/* treating */
+.treating{width:100%;flex-shrink:0;border:1px solid var(--bd);border-radius:9px;height:62px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--bg3);transition:border-color .5s}
+.tri{width:14px;height:14px;border:1px solid var(--bd2);border-radius:3px;display:grid;place-items:center;flex-shrink:0;transition:border-color .5s}
+.trisq{width:6px;height:6px;border-radius:2px;background:var(--bd2);animation:trsq 1.2s ease-in-out infinite;transition:background .5s}
+@keyframes trsq{0%,100%{opacity:.35}50%{opacity:1}}
+.trbody{flex:1;min-width:0}
+.trlb{font-size:6px;letter-spacing:2px;color:var(--t3);margin-bottom:2px;transition:color .5s}
+.trm{font-size:15px;font-weight:700;letter-spacing:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .5s;color:var(--t3)}
+.trmar{font-family:'Noto Kufi Arabic',sans-serif;font-size:10px;color:var(--t3);direction:rtl;transition:color .5s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trbdg{font-size:8px;font-weight:700;letter-spacing:2px;border:1px solid var(--bd);color:var(--t3);border-radius:5px;padding:5px 13px;flex-shrink:0;transition:all .5s}
+
+/* imm bar */
+.immb{width:100%;flex-shrink:0;background:var(--bg2);border:1px solid var(--bd);border-radius:7px;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.immicon{font-size:12px;color:var(--t2);flex-shrink:0}
+.immlb{font-size:6px;letter-spacing:2px;color:var(--t3);margin-bottom:2px}
+.immen{font-size:9px;font-weight:700;color:var(--t1)}
+.immar{font-family:'Noto Kufi Arabic',sans-serif;font-size:9px;color:var(--t2);direction:rtl;margin-top:2px}
+.urgb{font-size:6px;font-weight:700;letter-spacing:2px;border:1px solid var(--bd);color:var(--t2);border-radius:4px;padding:3px 10px;margin-left:auto;transition:all .5s;flex-shrink:0}
+
+/* footer */
+.frow{display:flex;gap:9px;align-items:flex-end;width:100%;flex-shrink:0}
+.histc{flex:1;background:var(--bg2);border:1px solid var(--bd);border-radius:7px;padding:10px 14px}
+.histl{font-size:6px;letter-spacing:3px;color:var(--t3);margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:7px;padding:3px 8px;border-radius:4px;border:1px solid;letter-spacing:1px}
+.btn-new{background:transparent;border:1px solid var(--bd2);color:var(--t2);font-family:var(--mono);font-size:8px;letter-spacing:2px;padding:10px 16px;border-radius:6px;cursor:pointer;transition:all .2s;flex-shrink:0}
+.btn-new:hover{border-color:var(--cy);color:var(--cy)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">BurnScan AI — full website preview with 5 screens: welcome, scanning, processing, and bilingual results with AI treatment protocol</h2>
+
+<div class="gbg"></div>
+
+<!-- S1 WELCOME -->
+<div class="scr on" id="sw">
+  <p class="logo-l">BURNSCAN AI · v3.1</p>
+  <div class="orb">
+    <div class="or2"></div><div class="or1"></div>
+    <div class="orc">
+      <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10"/><path d="M15 7v8l5 3"/><circle cx="15" cy="15" r="2.5" stroke-width="2"/></svg>
+    </div>
+  </div>
+  <h1 class="wt">BURN<span>SCAN</span> AI</h1>
+  <p class="ws">نظام تقييم الحروق بالذكاء الاصطناعي</p>
+  <p class="wd">AI-powered burn classification using YOLO vision on a 6-DOF robotic arm. Bilingual real-time treatment protocols via Claude AI, connected to Flask backend.</p>
+  <div class="tr">
+    <div class="tg">YOLO VISION</div><div class="tg">6-DOF ARM</div>
+    <div class="tg">CLAUDE AI</div><div class="tg">FLASK API</div><div class="tg">EN / AR</div>
+  </div>
+  <button class="btn-b" onclick="goTo('ss')">BEGIN SCANNING — ابدأ الفحص</button>
+</div>
+
+<!-- S2 SCANNING -->
+<div class="scr" id="ss">
+  <p class="logo-l">BURNSCAN AI</p>
+  <p style="font-size:9px;letter-spacing:3px;color:var(--t2)">ROBOTIC ARM SCAN IN PROGRESS — جارٍ الفحص</p>
+  <div class="swrap">
+    <svg viewBox="0 0 170 170" id="scan-svg">
+      <circle cx="85" cy="85" r="76" stroke="#181D35" stroke-width="1" fill="none"/>
+      <circle cx="85" cy="85" r="62" stroke="#0E1120" stroke-width="14" fill="none"/>
+      <circle cx="85" cy="85" r="62" stroke="#00D4E8" stroke-width="14" fill="none"
+        stroke-dasharray="390" stroke-dashoffset="390" stroke-linecap="round"
+        transform="rotate(-90 85 85)" id="sarc"/>
+      <circle cx="85" cy="85" r="45" stroke="#181D35" stroke-width="1" fill="none"/>
+    </svg>
+    <div class="sinfo"><span class="spc" id="spc">0%</span><span class="slb">SCANNING</span></div>
+  </div>
+  <div class="ptk"><div class="pfl" id="pfl"></div></div>
+  <div class="steps">
+    <div class="step" id="st0">INIT</div><div class="step" id="st1">CALIBRATE</div>
+    <div class="step" id="st2">SCAN</div><div class="step" id="st3">ANALYZE</div>
+    <div class="step" id="st4">TRANSMIT</div>
+  </div>
+  <!-- IP CONFIGURATOR -->
+  <div id="ipcfg" style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--bd2);border-radius:7px;padding:8px 14px;width:300px">
+    <span style="font-size:7px;letter-spacing:2px;color:var(--t3);white-space:nowrap">PI IP</span>
+    <input id="piip" type="text" placeholder="192.168.1.x"
+      style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--bd2);color:var(--cy);font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:2px 4px;outline:none;width:0"
+      oninput="updateBackendUrl()"/>
+    <span style="font-size:7px;letter-spacing:1px;color:var(--t3)">:5050</span>
+    <button onclick="reconnect()" style="background:transparent;border:1px solid var(--bd2);color:var(--t2);font-family:var(--mono);font-size:7px;letter-spacing:1px;padding:3px 8px;border-radius:4px;cursor:pointer;transition:all .18s" onmouseover="this.style.borderColor='var(--cy)';this.style.color='var(--cy)'" onmouseout="this.style.borderColor='var(--bd2)';this.style.color='var(--t2)'">CONNECT</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <span class="cdot" id="cdot" style="background:var(--t3)"></span>
+    <span class="conn-hint" id="clbl">Enter Raspberry Pi IP above, then press CONNECT</span>
+  </div>
+  <!-- LIVE CONFIDENCE MINI-BAR -->
+  <div id="livebar" style="display:none;width:300px;background:var(--bg3);border:1px solid var(--bd2);border-radius:6px;padding:8px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <span style="font-size:6px;letter-spacing:2px;color:var(--t3)">LIVE CONFIDENCE</span>
+      <span id="livepct" style="font-size:9px;font-weight:700;color:var(--cy)">—</span>
+    </div>
+    <div style="height:3px;background:var(--bd);border-radius:3px;overflow:hidden">
+      <div id="livefill" style="height:100%;width:0%;background:var(--cy);border-radius:3px;transition:width .4s ease"></div>
+    </div>
+    <div style="margin-top:4px;font-size:7px;letter-spacing:1px;color:var(--t2)" id="liveclass">—</div>
+  </div>
+  <p style="font-size:7px;letter-spacing:1px;color:var(--t3)">── SIMULATE YOLO SIGNAL ──</p>
+  <div class="sim-row">
+    <button class="bsim" onclick="sim('First-Degree',0.93)">FIRST-DEGREE</button>
+    <button class="bsim" onclick="sim('Second-Degree',0.81)">SECOND-DEGREE</button>
+    <button class="bsim" onclick="sim('Severe-Burn-Third-Forth',0.88)">SEVERE-BURN</button>
+  </div>
+</div>
+
+<!-- S3 PROCESSING -->
+<div class="scr" id="sp">
+  <p class="logo-l">BURNSCAN AI</p>
+  <div class="hexw">
+    <svg viewBox="0 0 100 100">
+      <polygon points="50,6 96,28 96,72 50,94 4,72 4,28" fill="none" stroke="#181D35" stroke-width="1.5"/>
+      <polygon points="50,16 86,35 86,65 50,84 14,65 14,35" fill="none" stroke="#222847" stroke-width="1"/>
+      <polygon points="50,30 74,44 74,66 50,80 26,66 26,44" fill="var(--bg3)" stroke="#2D3560" stroke-width="1"/>
+      <text x="50" y="51" text-anchor="middle" font-size="9" fill="#00D4E8" font-family="Courier New" letter-spacing="1">AI</text>
+      <text x="50" y="63" text-anchor="middle" font-size="6" fill="#5D6899" font-family="Courier New">ENGINE</text>
+    </svg>
+  </div>
+  <p style="font-size:12px;letter-spacing:4px;color:var(--t1)">PROCESSING — معالجة</p>
+  <p style="font-size:8px;letter-spacing:2px;color:var(--t2)">AI engine interpreting YOLO result</p>
+  <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <div class="pbdg" id="pbdg">Awaiting classification signal…</div>
+</div>
+
+<!-- S4 RESULT -->
+<div class="scr" id="sr" style="display:none">
+  <div class="rhdr">
+    <p class="rl">BURNSCAN AI — RESULT / النتيجة</p>
+    <div><p class="rt" id="rts">—</p><p class="rt" id="rconn" style="margin-top:2px"></p></div>
+  </div>
+
+  <div class="tg3">
+    <div class="card" id="degcard">
+      <div class="clb">CLASSIFICATION RESULT / نتيجة التصنيف</div>
+      <div class="bdg" id="rbdg">—</div>
+      <div class="dn" id="rdn">—</div>
+      <div class="dd" id="rdd">—</div>
+      <div class="ddar" id="rddar">—</div>
+    </div>
+    <div class="card dc-wrap">
+      <div class="dc-lbl">CONFIDENCE / الثقة</div>
+      <canvas id="dc" width="134" height="134"></canvas>
+      <div class="dc-val" id="dcv">—</div>
+    </div>
+    <div class="card" id="acol" style="padding:0;overflow:hidden"></div>
+  </div>
+
+  <div class="treating" id="trb">
+    <div class="tri" id="tri"><div class="trisq" id="trsq"></div></div>
+    <div class="trbody">
+      <div class="trlb" id="trlb">AUTOMATED TREATMENT INITIATED / بدأ العلاج التلقائي</div>
+      <div class="trm" id="trm">AWAITING CLASSIFICATION</div>
+      <div class="trmar" id="trmar">في انتظار التصنيف</div>
+    </div>
+    <div class="trbdg" id="trbdg">—</div>
+  </div>
+
+  <div class="immb">
+    <div class="immicon">◆</div>
+    <div style="flex:1">
+      <div class="immlb">IMMEDIATE ACTION / الإجراء الفوري</div>
+      <div class="immen" id="imen">—</div>
+      <div class="immar" id="imar">—</div>
+    </div>
+    <div class="urgb" id="urgb">—</div>
+  </div>
+
+  <div class="frow">
+    <div class="histc">
+      <div class="histl">SCAN HISTORY / سجل الفحوصات</div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <button class="btn-new" onclick="goTo('ss')">+ NEW SCAN / فحص جديد</button>
+  </div>
+</div>
+
+<script>
+const DD={
+  'First-Degree':{c:'#FFD166',c2:'#C49430',badge:'MILD',sev:'LOW',ac:'A',icon:'▲',isAI:true,
+    desc:'Outer epidermis only. Redness and minor pain, no blistering.',
+    desc_ar:'يؤثر على الطبقة الخارجية فقط. احمرار وألم خفيف دون فقاعات.',
+    imen:'Cool under lukewarm running water for 10–20 minutes immediately.',
+    imar:'برّد المنطقة بماء فاتر جارٍ لمدة 10-20 دقيقة فوراً.',
+    ten:'TREATING FIRST-DEGREE',tar:'علاج الحرق من الدرجة الأولى'},
+  'Second-Degree':{c:'#FF8040',c2:'#C04A10',badge:'MODERATE',sev:'MODERATE',ac:'B',icon:'◆',isAI:false,
+    desc:'Partial thickness burn. Blisters and significant pain. Burns unit review required.',
+    desc_ar:'حرق سمك جزئي. فقاعات وألم شديد. يستلزم مراجعة وحدة الحروق.',
+    imen:'Establish IV access and commence fluid resuscitation immediately.',
+    imar:'أنشئ وصولاً وريدياً وابدأ إماهة السوائل فوراً.',
+    ten:'TREATING SECOND-DEGREE',tar:'علاج الحرق من الدرجة الثانية'},
+  'Severe-Burn-Third-Forth':{c:'#FF2D6B',c2:'#A80040',badge:'CRITICAL',sev:'CRITICAL',ac:'C',icon:'⬟',isAI:true,
+    desc:'Full thickness burn with deep tissue involvement. Immediate critical care required.',
+    desc_ar:'حرق بسمك كامل مع تضرر الأنسجة العميقة. رعاية حرجة فورية مطلوبة.',
+    imen:'Activate trauma team and secure airway immediately.',
+    imar:'نشّط فريق الصدمات وأمّن مجرى الهواء فوراً.',
+    ten:'TREATING SEVERE-BURN-THIRD-FORTH',tar:'علاج الحرق الشديد - الدرجة الثالثة والرابعة'},
+};
+const UC={'LOW':'#FFD166','MODERATE':'#FF8040','HIGH':'#FF6B6B','CRITICAL':'#FF2D6B'};
+const FB={
+  A:{se:'Mild burn — cool, dress, and monitor.',sa:'حرق خفيف — برّد، ضمّد، راقب.',
+     pe:'1. Cool burn under lukewarm water 10–20 min.\n2. No ice or cold water.\n3. Non-adherent sterile dressing.\n4. OTC analgesic per weight.\n5. Document TBSA and time.\n6. Reassess at 24 h.',
+     pa:'١. برّد بماء فاتر 10-20 دقيقة.\n٢. لا ثلج أو ماء بارد.\n٣. ضمادة معقمة غير لاصقة.\n٤. مسكن ألم حسب الوزن.\n٥. وثّق المساحة والوقت.\n٦. أعد التقييم 24 ساعة.'},
+  C:{se:'Critical burn — activate trauma team immediately.',sa:'حرق حرج — نشّط فريق الصدمات فوراً.',
+     pe:'1. IMMEDIATE: Activate burns/trauma team.\n2. ABC — secure airway; intubate if needed.\n3. Two large-bore IVs; Parkland formula fluids.\n4. IV morphine + ketamine.\n5. Escharotomy if circulation restricted.\n6. Clean dry sheet only — no dressings.\n7. Transfer to burns ICU urgently.',
+     pa:'١. فوري: نشّط فريق الحروق.\n٢. ABC — أمّن مجرى الهواء.\n٣. قسطرتان واسعتان؛ إماهة باركلاند.\n٤. مورفين + كيتامين وريدي.\n٥. شق الجلد إذا لزم.\n٦. ملاءة نظيفة فقط.\n٧. انقل فوراً لوحدة الحروق.'},
+};
+function g(id){return document.getElementById(id)}
+
+let scanT=null,scanP=0;
+function goTo(id){
+  document.querySelectorAll('.scr').forEach(s=>{s.classList.remove('on');if(s.id==='sr')s.style.display='none';});
+  const el=g(id);
+  if(id==='sr')el.style.display='flex';
+  setTimeout(()=>el.classList.add('on'),25);
+  if(id==='ss')startScan();
+}
+function startScan(){
+  scanP=0;
+  ['st0','st1','st2','st3','st4'].forEach(id=>g(id).className='step');
+  g('pfl').style.width='0%';g('sarc').setAttribute('stroke-dashoffset','390');g('spc').textContent='0%';
+  if(scanT)clearInterval(scanT);
+  scanT=setInterval(()=>{
+    if(scanP>=100){clearInterval(scanT);return;}
+    scanP=Math.min(100,scanP+.5);
+    const si=Math.floor(scanP/22);
+    ['st0','st1','st2','st3','st4'].forEach((id,i)=>g(id).className='step'+(i<si?' done':i===si?' cur':''));
+    g('pfl').style.width=scanP+'%';
+    g('sarc').setAttribute('stroke-dashoffset',String(390-(390*scanP/100)));
+    g('spc').textContent=Math.round(scanP)+'%';
+  },45);
+}
+
+let dP=0,dT=0,dC='#00D4E8',dRaf;
+function drawD(pct,color){
+  const cv=g('dc'),ctx=cv.getContext('2d'),W=134,cx=67,cy=67,R=50,tk=12;
+  ctx.clearRect(0,0,W,W);ctx.lineWidth=tk;ctx.lineCap='butt';ctx.strokeStyle='#222847';
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
+  if(pct>0){ctx.lineCap='round';ctx.strokeStyle=color;ctx.beginPath();ctx.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+(pct/100)*Math.PI*2);ctx.stroke();}
+  ctx.fillStyle='#ECF0FF';ctx.font='bold 17px Courier New';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(Math.round(pct)+'%',cx,cy-6);
+  ctx.fillStyle='#5D6899';ctx.font='6px Courier New';ctx.fillText('CONFIDENCE',cx,cy+11);
+}
+function animD(){const d=dT-dP;if(Math.abs(d)<.3){dP=dT;}else{dP+=d*.1;}drawD(dP,dC);if(Math.abs(d)>=.3)dRaf=requestAnimationFrame(animD);}
+
+let hc=0;
+function addChip(deg,pct,d){
+  const row=g('chips');if(hc>=5&&row.firstChild){row.removeChild(row.firstChild);hc--;}
+  const chip=document.createElement('div');chip.className='chip';
+  const sh=deg.length>13?deg.slice(0,13)+'…':deg;
+  chip.textContent=d.icon+' '+sh+' '+Math.round(pct)+'%';
+  chip.style.cssText=`border-color:${d.c};color:${d.c}`;row.appendChild(chip);hc++;
+}
+
+function showResult(degree,conf,live){
+  if(scanT)clearInterval(scanT);
+  const d=DD[degree];if(!d)return;
+  const pct=Math.round(conf*100);
+  g('pbdg').textContent=`${degree} — ${pct}% confidence`;
+  goTo('sp');
+  setTimeout(()=>{
+    goTo('sr');
+    g('rts').textContent=new Date().toTimeString().slice(0,8);
+    g('rconn').innerHTML=live
+      ? `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#00E599;margin-right:4px;vertical-align:middle;animation:dp 1.2s ease-in-out infinite"></span><span style="font-size:7px;color:#00E599;letter-spacing:1px">FLASK LIVE</span>`
+      : `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FFD166;margin-right:4px;vertical-align:middle"></span><span style="font-size:7px;color:#5D6899;letter-spacing:1px">SIMULATED</span>`;
+
+    g('degcard').style.borderColor=d.c;
+    g('rbdg').textContent=d.badge;g('rbdg').style.cssText=`display:inline-block;font-size:7px;font-weight:700;letter-spacing:2px;border:1px solid ${d.c};color:${d.c};border-radius:4px;padding:2px 9px;margin-bottom:8px`;
+    g('rdn').textContent=degree;g('rdn').style.color=d.c;
+    g('rdd').textContent=d.desc;g('rddar').textContent=d.desc_ar;
+
+    dC=d.c;dT=pct;dP=0;cancelAnimationFrame(dRaf);drawD(0,d.c);dRaf=requestAnimationFrame(animD);
+    g('dcv').textContent=pct+'% — '+d.sev;g('dcv').style.color=d.c;
+
+    // Treating
+    g('trb').style.borderColor=d.c;g('tri').style.borderColor=d.c;
+    g('trsq').style.background=d.c;g('trlb').style.color=d.c;
+    g('trm').textContent=d.ten;g('trm').style.color=d.c;
+    g('trmar').textContent=d.tar;g('trmar').style.color=d.c;
+    g('trbdg').textContent='ACTION '+d.ac;
+    g('trbdg').style.cssText=`font-size:8px;font-weight:700;letter-spacing:2px;border:1px solid ${d.c};color:${d.c};border-radius:5px;padding:5px 13px;flex-shrink:0`;
+
+    g('imen').textContent=d.imen;g('imar').textContent=d.imar;
+    const uc=UC[d.sev]||'#5D6899';
+    g('urgb').textContent=d.sev;g('urgb').style.cssText=`font-size:6px;font-weight:700;letter-spacing:2px;border:1px solid ${uc};color:${uc};border-radius:4px;padding:3px 10px;margin-left:auto`;
+
+    // Action column
+    const col=g('acol');
+    if(d.isAI){
+      const fb=FB[d.ac];
+      col.innerHTML=`<div class="card aic" style="border-color:${d.c};height:100%">
+        <div class="aihdr"><span class="aitag">AI ENGINE</span><span class="ait" style="color:${d.c}">ACTION ${d.ac} — ${d.badge} PROTOCOL</span></div>
+        <div class="aidiv"></div>
+        <div class="ais">${fb.se}</div>
+        <div class="aisar">${fb.sa}</div>
+        <div class="aip">${fb.pe.replace(/\n/g,'<br>')}</div>
+        <div class="aipar">${fb.pa.replace(/\n/g,'<br>')}</div>
+      </div>`;
+    }else{
+      col.innerHTML=`<div class="card robc" style="border-color:${d.c};height:100%">
+        <div class="roba">
+          <svg viewBox="0 0 70 70">
+            <circle cx="35" cy="35" r="29" stroke="#222847" stroke-width="1" fill="none"/>
+            <circle cx="35" cy="35" r="29" stroke="${d.c}" stroke-width="2" fill="none"
+              stroke-dasharray="38 144" stroke-linecap="round" class="arm-sp"/>
+            <rect x="23" y="18" width="24" height="29" rx="4" fill="none" stroke="${d.c}" stroke-width="1.5"/>
+            <rect x="27" y="23" width="16" height="2.5" rx="1" fill="${d.c}" opacity=".7"/>
+            <rect x="27" y="28" width="16" height="2.5" rx="1" fill="${d.c}" opacity=".5"/>
+            <rect x="27" y="33" width="11" height="2.5" rx="1" fill="${d.c}" opacity=".3"/>
+            <line x1="35" y1="47" x2="35" y2="57" stroke="${d.c}" stroke-width="2"/>
+            <line x1="27" y1="57" x2="43" y2="57" stroke="${d.c}" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="robm" style="color:${d.c}">ROBOT ARM IS<br>TAKING ACTION</div>
+        <div class="robmar">الذراع الروبوتية تتخذ الإجراء</div>
+        <div class="robs">Automated moderate-burn treatment executing via robotic arm.</div>
+      </div>`;
+    }
+    addChip(degree,pct,d);
+  },1900);
+}
+
+function sim(deg,conf){showResult(deg,conf,false);}
+
+/* ── BACKEND POLLING ── */
+let lastTs=null, backendUrl=null, pollTimer=null;
+
+const DEGREE_MAP={
+  'first-degree':'First-Degree','first degree':'First-Degree',
+  'second-degree':'Second-Degree','second degree':'Second-Degree',
+  'severe-burn-third-forth':'Severe-Burn-Third-Forth',
+  'severe burn third forth':'Severe-Burn-Third-Forth',
+  'severe -burn-third- forth':'Severe-Burn-Third-Forth',
+  'pfa - v5 2024-05-21 2-10pm':'First-Degree',
+};
+function normalizeDegree(raw){
+  const k=(raw||'').toLowerCase().trim();
+  if(DEGREE_MAP[k]) return DEGREE_MAP[k];
+  if(k.includes('first'))  return 'First-Degree';
+  if(k.includes('second')) return 'Second-Degree';
+  if(k.includes('third')||k.includes('forth')||k.includes('severe')) return 'Severe-Burn-Third-Forth';
+  return null;
+}
+function updateBackendUrl(){
+  const ip=g('piip').value.trim();
+  backendUrl=ip?`http://${ip}:5050`:null;
+}
+function reconnect(){
+  updateBackendUrl();
+  if(!backendUrl){g('cdot').style.background='#FFD166';g('clbl').textContent='Enter Raspberry Pi IP first';return;}
+  g('cdot').style.background='#FFD166';g('clbl').textContent=`Connecting to ${backendUrl} …`;
+  if(pollTimer) clearInterval(pollTimer);
+  lastTs=null; poll(); pollTimer=setInterval(poll,1000);
+}
+function updateLiveBar(degree,conf){
+  const d=DD[degree];
+  if(!d){g('livebar').style.display='none';return;}
+  g('livebar').style.display='block';
+  g('livepct').textContent=Math.round(conf)+'%'; g('livepct').style.color=d.c;
+  g('livefill').style.width=Math.round(conf)+'%'; g('livefill').style.background=d.c;
+  g('liveclass').textContent=degree+' — '+d.badge; g('liveclass').style.color=d.c;
+}
+async function poll(){
+  if(!backendUrl) return;
+  try{
+    const r=await fetch(backendUrl+'/status',{signal:AbortSignal.timeout(900)});
+    const data=await r.json();
+    g('cdot').style.background='#00E599'; g('clbl').textContent=`Connected to ${backendUrl} — live`;
+    const res=data.latest_result;
+    if(res&&res.timestamp){
+      const degree=normalizeDegree(res.burn_degree);
+      const conf=parseFloat(res.confidence)||0;
+      if(degree) updateLiveBar(degree,conf);
+      if(res.timestamp!==lastTs&&degree){lastTs=res.timestamp;showResult(degree,conf/100,true);}
+    }
+  }catch(e){
+    g('cdot').style.background='#FF2D6B';
+    g('clbl').textContent=backendUrl?`Cannot reach ${backendUrl} — check Pi IP`:'Enter Pi IP and press CONNECT';
+    g('livebar').style.display='none';
+  }
+}
+</script>
